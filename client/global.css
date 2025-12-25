@@ -1,0 +1,508 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 210 20% 96%; /* #F1F5F9 */
+    --foreground: 220 15% 6%; /* #0F172A */
+
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 220 15% 6%; /* #0F172A */
+
+    --popover: 0 0% 100%; /* #FFFFFF */
+    --popover-foreground: 220 15% 6%; /* #0F172A */
+
+    --primary: 222 85% 54%; /* #2563EB */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --secondary: 210 95% 75%; /* light tint (derived from ring) */
+    --secondary-foreground: 220 15% 6%;
+
+    --muted: 210 25% 98%; /* #F8FAFC */
+    --muted-foreground: 228 6% 45%; /* #6B7280 */
+
+    --accent: 228 100% 98%; /* #EEF2FF */
+    --accent-foreground: 246 70% 36%; /* #3730A3 */
+
+    --destructive: 358 79% 57%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --border: 210 38% 94%; /* #E6EEF6 */
+    --input: 210 38% 94%;
+    --ring: 210 95% 75%; /* #93C5FD */
+
+    --radius: 0.5rem; /* base radius (can map to tokens) */
+    --radius-sm: 4px;
+    --radius-lg: 12px;
+
+    --shadow-sm: 0 1px 2px rgba(16,24,40,0.04);
+    --shadow-md: 0 6px 18px rgba(2,6,23,0.08);
+    --shadow-lg: 0 20px 40px rgba(2,6,23,0.12);
+    --shadow-elevated: 0 10px 30px rgba(2,6,23,0.14);
+
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 { font-size: 32px; line-height: 40px; font-weight: 700; }
+  h2 { font-size: 24px; line-height: 32px; font-weight: 600; }
+  h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+  p, .body { font-size: 16px; line-height: 24px; }
+  small { font-size: 13px; line-height: 20px; }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-in,
+    .animate-out,
+    [data-state] {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Button primitives that map to design tokens */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-primary {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-secondary {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  .card {
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 1rem;
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Button variants from Figma tokens */
+  .btn-destructive {
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: hsl(var(--foreground));
+  }
+
+  .btn-link {
+    background: transparent;
+    color: hsl(var(--primary));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .container-tight {
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Sidebar specific tokens */
+  .sidebar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: transparent;
+    color: hsl(var(--sidebar-foreground));
+  }
+
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-top: 1px solid hsl(var(--sidebar-border));
+    color: hsl(var(--sidebar-foreground));
+  }
+
+  /* Popover and dialog tokens */
+  .popover {
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) - 2px);
+    box-shadow: var(--shadow-md);
+    padding: 0.75rem;
+  }
+
+  .tooltip {
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) - 4px);
+    box-shadow: var(--shadow-sm);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .toast {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) - 2px);
+    box-shadow: var(--shadow-lg);
+    padding: 0.75rem 1rem;
+  }
+
+  .toast-destructive {
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    border: 1px solid hsl(var(--destructive));
+  }
+
+  /* Form controls */
+  .input {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--input));
+    background: hsl(var(--background));
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    color: hsl(var(--foreground));
+    outline: none;
+  }
+
+  .input::placeholder { color: hsl(var(--muted-foreground)); }
+
+  .select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 2.5rem;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--input));
+    background: hsl(var(--background));
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    color: hsl(var(--foreground));
+  }
+
+  .select-content {
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .textarea {
+    min-height: 80px;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--input));
+    background: hsl(var(--background));
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: hsl(var(--foreground));
+  }
+
+  /* Sheet / Drawer */
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0,0,0,0.8);
+  }
+
+  .sheet-content {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Toast helpers */
+  .toast-viewport {
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    max-height: 100vh;
+    width: 100%;
+    flex-direction: column-reverse;
+    padding: 1rem;
+  }
+
+  .toast-action {
+    display: inline-flex;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .dialog-content {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-lg);
+    padding: 1rem;
+  }
+
+  .popover-arrow {
+    fill: hsl(var(--popover));
+  }
+}
+
+@layer base {
+  /* Neon portfolio customizations */
+  :root {
+    --neon-1: 270 90% 60%; /* purple */
+    --neon-2: 260 95% 60%;
+    --neon-glow: 270 80% 10%;
+  }
+
+  .portfolio-bg {
+    background: radial-gradient(900px 420px at 14% 8%, rgba(124,58,237,0.18), transparent 10%),
+                radial-gradient(640px 340px at 82% 28%, rgba(99,102,241,0.14), transparent 12%),
+                linear-gradient(180deg, hsl(222 84% 4.9%), hsl(222 84% 3.2%));
+  }
+
+  .hero-glow {
+    display: inline-block;
+    border-radius: 9999px;
+    padding: 1.25rem;
+    background: radial-gradient(circle at 30% 30%, rgba(124,58,237,0.34), rgba(59,130,246,0.08) 38%, transparent 62%);
+    box-shadow: 0 24px 90px rgba(124,58,237,0.20), inset 0 6px 28px rgba(124,58,237,0.06);
+  }
+
+  .neon-heading {
+    color: hsl(0 0% 100%);
+    text-shadow: 0 2px 0 rgba(0,0,0,0.5), 0 10px 48px rgba(124,58,237,0.32);
+  }
+
+  .neon-underline {
+    position: relative;
+  }
+  .neon-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    height: 6px;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(124,58,237,0.9), rgba(59,130,246,0.9));
+    filter: blur(6px);
+    opacity: 0.95;
+  }
+
+  .neon-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 14px 48px rgba(59,130,246,0.06), 0 6px 24px rgba(124,58,237,0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .neon-card:hover { transform: translateY(-8px); box-shadow: 0 30px 90px rgba(124,58,237,0.22); }
+
+  .glow-icon {
+    filter: drop-shadow(0 6px 20px rgba(124,58,237,0.25));
+  }
+}
+
+@layer components {
+  /* 3D hero container for interactive parallax */
+  .hero-3d {
+    perspective: 1400px;
+    display: inline-block;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero-3d .hero-inner {
+    transform-style: preserve-3d;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    will-change: transform;
+    border-radius: 9999px;
+    display: inline-block;
+    background: radial-gradient(circle at 30% 30%, rgba(124,58,237,0.06), rgba(0,0,0,0) 45%);
+    padding: 0.25rem;
+  }
+
+  .hero-3d .hero-inner img {
+    display: block;
+    transform-origin: center center;
+    transition: transform 220ms cubic-bezier(.2,.9,.2,1);
+    backface-visibility: hidden;
+    border-radius: 9999px;
+    will-change: transform;
+  }
+}
+
+@layer components {
+  @keyframes float-slow {
+    0% { transform: translateZ(0px) translateY(0px) rotateX(0deg) rotateY(0deg); }
+    50% { transform: translateZ(6px) translateY(-6px) rotateX(1deg) rotateY(-1deg); }
+    100% { transform: translateZ(0px) translateY(0px) rotateX(0deg) rotateY(0deg); }
+  }
+
+  .hero-3d .hero-inner {
+    animation: float-slow 6.5s ease-in-out infinite;
+  }
+
+  /* pause animation while user is interacting */
+  .hero-3d.is-interacting .hero-inner {
+    animation-play-state: paused;
+  }
+}
+
+@layer components {
+  @keyframes idle-turn {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+  }
+
+  .hero-rotator {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 220ms cubic-bezier(.2,.9,.2,1);
+    animation: idle-turn 18s linear infinite;
+    display: inline-block;
+    border-radius: 9999px;
+    backface-visibility: hidden;
+  }
+
+  /* pause the rotator animation while interacting */
+  .hero-3d.is-interacting .hero-rotator {
+    animation-play-state: paused;
+  }
+
+  .hero-rotator img {
+    display: block;
+    transform-origin: center center;
+  }
+}

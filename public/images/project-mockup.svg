@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-label="Project mockup">
+  <rect width="100%" height="100%" rx="18" fill="#0b1220"/>
+  <g transform="translate(28 28)">
+    <rect width="744" height="424" rx="12" fill="#0F172A" opacity="0.12"/>
+    <rect x="24" y="24" width="220" height="28" rx="6" fill="#111827" opacity="0.8"/>
+    <rect x="24" y="64" width="680" height="320" rx="8" fill="#111827" opacity="0.6"/>
+  </g>
+  <g transform="translate(560 360)" opacity="0.9">
+    <rect x="-8" y="-8" width="160" height="56" rx="10" fill="#7C3AED"/>
+  </g>
+</svg>
